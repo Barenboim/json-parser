@@ -265,7 +265,24 @@ static int __parse_json_string(const char *cursor, const char **end,
 
 	while (esc > 0)
 	{
-		while (*cursor != '\\')
+		while (cursor[0] != '\\' && cursor[1] != '\\')
+		{
+			if (cursor[2] != '\\' && cursor[3] != '\\')
+			{
+				memcpy(str, cursor, 4);
+				cursor += 4;
+				str += 4;
+			}
+			else
+			{
+				memcpy(str, cursor, 2);
+				cursor += 2;
+				str += 2;
+				break;
+			}
+		}
+
+		if (*cursor != '\\')
 		{
 			*str = *cursor;
 			cursor++;
