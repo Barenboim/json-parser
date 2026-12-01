@@ -146,11 +146,12 @@ static size_t __json_string_length(const char *str, size_t *esc)
 
 		if (*p == '\\')
 		{
-			if (p[1] == '\0')
+			p++;
+			if (*p == '\0')
 				return (size_t)-1;
 
+			p++;
 			n++;
-			p += 2;
 		}
 		else
 		{
