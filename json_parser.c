@@ -580,8 +580,8 @@ static int __parse_json_number(const char *cursor, const char **end,
 				n /= __power_of_10[-exp];
 			else if (exp > -324 - figures)
 			{
-				n /= __power_of_10[-exp - 308];
-				n /= __power_of_10[308];
+				n /= __power_of_10[303];
+				n /= __power_of_10[-exp - 303];
 			}
 			else
 				n = 0.0;
