@@ -109,7 +109,7 @@ void print_json_array(const json_array_t *arr, int depth)
 
 void print_json_number(double number)
 {
-	printf("%.15lg", number);
+	printf("%.17lg", number);
 }
 
 void print_json_value(const json_value_t *val, int depth)
